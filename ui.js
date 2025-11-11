@@ -145,14 +145,20 @@ export function showQrModal({ dataUrl, filename, title }) {
   if (!modal || !img || !downloadBtn) return;
   const prevFocus = document.activeElement;
   if (titleEl && title) titleEl.textContent = title;
+
+  // Limpa QR anterior
+  img.classList.remove("modal__img--visible");
+  img.removeAttribute("src");
+  img.alt = "QR Code gerado";
+  // Atribui nova fonte (dataURL gerado)
   img.src = dataUrl;
-  img.alt = "QR Code";
+
   modal.classList.add("modal--open");
   modal.removeAttribute("aria-hidden");
   document.body.classList.add("modal-open");
   requestAnimationFrame(() => img.classList.add("modal__img--visible"));
 
-  // focusable elements
+  // Focus trap
   const focusables = Array.from(
     modal.querySelectorAll(
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'

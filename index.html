@@ -343,6 +343,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin defer></script>
   <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js" crossorigin="anonymous" defer></script>
   <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="assets/vendor/qrcode.min.js" defer></script>
   <script type="module" src="constants.js"></script>
   <script type="module" src="ui.js"></script>
   <script type="module" src="scripts.js"></script>
@@ -351,7 +352,7 @@
   </div>
   <button id="backToTop" class="back-to-top" aria-label="Voltar ao topo">▲</button>
   <!-- Modal QR -->
-  <div id="qrModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" aria-hidden="true">
+  <div id="qrModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" aria-describedby="qr-modal-desc" aria-hidden="true">
     <div class="modal__backdrop" data-dismiss="modal" aria-hidden="true"></div>
     <div class="modal__dialog">
       <header class="modal__header">
@@ -361,6 +362,7 @@
       <div class="modal__img-wrap">
         <img id="qr-modal-img" class="modal__img" alt="QR Code gerado" />
       </div>
+      <p id="qr-modal-desc" class="modal__desc">Use o botão para baixar a imagem. Reutilize em convites, materiais e grupos de mensagem.</p>
       <div class="modal__actions">
         <button type="button" class="button button--primary" id="qr-modal-download">Baixar</button>
         <button type="button" class="button" data-dismiss="modal">Fechar</button>

@@ -228,7 +228,7 @@ function setupQrDownload() {
       button.setAttribute("aria-busy", "true");
       if (label) label.textContent = "Gerando...";
 
-      const dataUrl = generateQrDataUrl(window.location.href, 1000);
+      const dataUrl = await generateQrDataUrl(window.location.href, 512);
       showQrModal({
         dataUrl,
         filename: "lixo-zero-express-qr.png",
@@ -993,7 +993,7 @@ function renderProjectCard(project) {
 
 async function downloadProjectQr(url, title = "projeto") {
   try {
-    const data = generateQrDataUrl(url, 1000);
+    const data = await generateQrDataUrl(url, 512);
     showQrModal({
       dataUrl: data,
       filename: `qr-${slugify(title)}.png`,
